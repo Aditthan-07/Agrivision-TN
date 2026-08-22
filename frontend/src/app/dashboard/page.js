@@ -5,7 +5,7 @@ import { BarChart3, MapPin } from "lucide-react"
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts"
 import axios from "axios"
 
-const API = "http://localhost:8000"
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 const PIE_COLORS = ["#22c55e","#16a34a","#f59e0b","#3b82f6","#8b5cf6","#ef4444"]
 
 export default function DashboardPage() {

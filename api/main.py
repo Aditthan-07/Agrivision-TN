@@ -11,9 +11,13 @@ app = FastAPI(
     version="1.0.0",
 )
 
+frontend_url = os.getenv("FRONTEND_URL", "")
+allowed_origins = [url.strip() for url in frontend_url.split(",") if url.strip()] if frontend_url else ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins if allowed_origins else ["*"],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -35,3 +39,12 @@ def root():
         "version": "1.0.0",
         "districts_covered": 38,
     }
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "service": "AgriVision TN API",
+        "version": "1.0.0",
+    }
+

@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar"
 import { Bug, Upload, AlertTriangle, CheckCircle, X } from "lucide-react"
 import axios from "axios"
 
-const API = "http://localhost:8000"
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 
 const severityConfig = {
   None:     { color: "text-green-700 bg-green-50 border-green-200",  icon: CheckCircle },

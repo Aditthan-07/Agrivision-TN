@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar"
 import { BookOpen, ExternalLink } from "lucide-react"
 import axios from "axios"
 
-const API = "http://localhost:8000"
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 
 const colors = ["bg-green-100 text-green-700","bg-blue-100 text-blue-700","bg-amber-100 text-amber-700","bg-purple-100 text-purple-700","bg-red-100 text-red-700","bg-teal-100 text-teal-700"]
 
