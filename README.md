@@ -19,11 +19,11 @@
 - [Key Features](#key-features)
 - [System Architecture](#system-architecture)
 - [Tech Stack](#tech-stack)
-- [Project Structure](#-project-structure)
+- [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
-- [API Reference](#-api-reference)
-- [Districts Covered](#-districts-covered)
-- [Troubleshooting](#-troubleshooting)
+- [API Reference](#api-reference)
+- [Districts Covered](#districts-covered)
+- [License](#license)
 
 ---
 
@@ -90,49 +90,24 @@ The platform bridges complex machine learning models with an intuitive, accessib
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
-```
-agrivision-tn/
-│
-├── api/                        # FastAPI backend
-│   ├── main.py
-│   └── routers/
-│       ├── yield_router.py
-│       ├── disease_router.py
-│       ├── advisory_router.py
-│       ├── schemes_router.py
-│       └── stats_router.py
-│
-├── training/                   # ML model training scripts
-│   ├── generate_data.py
-│   ├── train_yield_model.py
-│   └── train_disease_model.py
-│
-├── datasets/
-│   └── tn_districts.py         # All 38 districts data
-│
-├── models/                     # Auto-generated after training
-│   ├── yield_model.pkl
-│   ├── disease_model.keras
-│   └── disease_classes.json
-│
-├── frontend/                   # Next.js frontend
+```text
+AgriVision-TN/
+├── api/                        # FastAPI application & REST routing
+│   ├── main.py                 # API entry point & CORS configuration
+│   ├── requirements.txt        # Backend dependencies
+│   └── routers/                # Endpoints (yield, disease, advisory, schemes, stats)
+├── datasets/                   # Tamil Nadu agro-climatic data & 38 district profiles
+├── frontend/                   # Next.js 14 client application
 │   └── src/
-│       ├── app/
-│       │   ├── page.js
-│       │   ├── yield/page.js
-│       │   ├── disease/page.js
-│       │   ├── advisory/page.js
-│       │   ├── schemes/page.js
-│       │   └── dashboard/page.js
-│       ├── components/
-│       │   └── Navbar.js
-│       └── lib/
-│           └── api.js
-│
-├── run_backend.bat
-└── run_frontend.bat
+│       ├── app/                # App router views (advisory, dashboard, disease, schemes, yield)
+│       ├── components/         # Shared UI components
+│       └── lib/                # API client configuration
+├── models/                     # Trained ML model weights and class schemas
+├── training/                   # Model training and synthetic dataset pipelines
+├── run_backend.bat             # One-click Windows startup script (backend)
+└── run_frontend.bat            # One-click Windows startup script (frontend)
 ```
 
 ---
@@ -191,76 +166,44 @@ npm run dev
 
 ---
 
-## 📡 API Reference
+## API Reference
 
-Base URL: `http://localhost:8000`
+Interactive API Docs (Swagger UI): `http://127.0.0.1:8000/docs`  
+Alternative Docs (ReDoc): `http://127.0.0.1:8000/redoc`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Health check |
-| POST | `/api/yield/predict` | Predict crop yield & revenue |
-| GET | `/api/yield/districts` | List all 38 districts |
-| POST | `/api/disease/detect` | Upload leaf image → detect disease |
-| POST | `/api/advisory/get` | Get month-wise advisory |
-| GET | `/api/schemes/all` | List government schemes |
-| GET | `/api/stats/overview` | Dashboard statistics |
+| `GET` | `/` | Service metadata and district coverage status |
+| `GET` | `/health` | Application health and operational status check |
+| `POST` | `/api/yield/predict` | Predict crop yield (tonnes) and estimated gross revenue (₹) |
+| `GET` | `/api/yield/districts` | Retrieve list and profiles of all 38 districts |
+| `POST` | `/api/disease/detect` | Multipart image upload for MobileNetV2 leaf disease classification |
+| `POST` | `/api/advisory/get` | Retrieve localized, monthly crop management advisories |
+| `GET` | `/api/schemes/all` | List active state and central agricultural schemes |
+| `GET` | `/api/stats/overview` | Fetch district-wide statistics for charts and dashboard |
 
 ---
 
-## 🗺️ Districts Covered
+## Districts Covered
+
+AgriVision TN provides dedicated data models across all 38 districts of Tamil Nadu, grouped by agro-climatic zones:
 
 | Zone | Districts |
 |---|---|
-| 🌊 Delta | Thanjavur, Tiruvarur, Nagapattinam, Mayiladuthurai |
-| 🏔️ Western | Coimbatore, Erode, Tiruppur, Nilgiris |
-| 🌿 Central | Salem, Namakkal, Karur, Tiruchirappalli, Perambalur, Ariyalur, Pudukkottai |
-| ☀️ South | Madurai, Dindigul, Theni, Tirunelveli, Thoothukudi, Kanyakumari, Sivaganga, Ramanathapuram, Virudhunagar, Tenkasi |
-| 🏙️ North | Vellore, Tiruvannamalai, Villupuram, Cuddalore, Dharmapuri, Krishnagiri, Kancheepuram, Chengalpattu, Tiruvallur, Chennai, Ranipet, Tirupathur, Kallakurichi |
+| **Cauvery Delta** | Thanjavur, Tiruvarur, Nagapattinam, Mayiladuthurai |
+| **Western** | Coimbatore, Erode, Tiruppur, Nilgiris |
+| **Central** | Salem, Namakkal, Karur, Tiruchirappalli, Perambalur, Ariyalur, Pudukkottai |
+| **Southern** | Madurai, Dindigul, Theni, Tirunelveli, Thoothukudi, Kanyakumari, Sivaganga, Ramanathapuram, Virudhunagar, Tenkasi |
+| **North Eastern** | Vellore, Tiruvannamalai, Villupuram, Cuddalore, Dharmapuri, Krishnagiri, Kancheepuram, Chengalpattu, Tiruvallur, Chennai, Ranipet, Tirupathur, Kallakurichi |
 
 ---
 
-## 🐛 Troubleshooting
+## License
 
-<details>
-<summary><b>Module not found: Can't resolve '@/components/Navbar'</b></summary>
-
-Create `jsconfig.json` inside `frontend/`:
-
-```json
-{
-  "compilerOptions": {
-    "baseUrl": "src",
-    "paths": { "@/*": ["./*"] },
-    "ignoreDeprecations": "5.0"
-  }
-}
-```
-</details>
-
-<details>
-<summary><b>Failed to load SWC binary</b></summary>
-
-```bash
-cd frontend
-rm -rf node_modules
-npm install
-```
-</details>
-
-<details>
-<summary><b>Predict Yield button not responding</b></summary>
-
-Make sure the backend is running on port 8000. Check Terminal 1 for `Application startup complete`.
-</details>
-
-<details>
-<summary><b>Models not found error</b></summary>
-
-Run all three training scripts in Step 3 before starting the server.
-</details>
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
 ---
 
 <div align="center">
-Made with 🌾 for the farmers of Tamil Nadu
+  <sub>Developed by <a href="https://github.com/Aditthan-07">Aditthan J K</a> • Built for sustainable precision agriculture in Tamil Nadu</sub>
 </div>
