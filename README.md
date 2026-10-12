@@ -1,20 +1,21 @@
-# 🌾 AgriVision TN
+# AgriVision TN
 
-### Smart Crop & Farmer Advisory System for Tamil Nadu
+**Smart Crop & Farmer Advisory System for Tamil Nadu**
 
-![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=for-the-badge&logo=next.js&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-1.0.0-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4+-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.16+-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](#license)
 
-> AI-powered crop yield prediction, disease detection, and personalized farming advisory — covering all **38 districts** of Tamil Nadu.
+> A unified, AI-driven precision agriculture platform tailored for Tamil Nadu's agro-climatic zones, delivering localized crop yield forecasting, plant disease diagnostics, seasonal farm advisories, and welfare scheme navigation across all **38 districts**.
 
 ---
 
-## 📖 Table of Contents
+## Table of Contents
 
-- [About](#-about)
+- [Overview](#overview)
 - [Features](#-features)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
@@ -25,11 +26,11 @@
 
 ---
 
-## 🌱 About
+## Overview
 
-**AgriVision TN** is a full-stack AI web application built to empower Tamil Nadu farmers with intelligent, data-driven farming decisions. It combines machine learning models trained on Tamil Nadu-specific agricultural data with a clean, modern web interface — giving farmers access to yield forecasts, disease diagnosis, month-wise advisory, and government scheme information, all in one place.
+**AgriVision TN** is an end-to-end intelligent agricultural decision support system designed specifically for the farming ecosystem of Tamil Nadu. By synthesizing regional soil profiles, meteorological patterns, and historical crop data with modern machine learning and computer vision architectures, AgriVision TN equips farmers and extension workers with actionable, data-backed insights.
 
-> Built for the soil, the season, and the 38 districts of தமிழ்நாடு.
+The platform bridges complex machine learning models with an intuitive, accessible user interface to help maximize crop productivity, minimize crop loss through timely disease detection, and connect growers directly with vital government welfare initiatives.
 
 ---
 
