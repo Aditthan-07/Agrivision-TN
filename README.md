@@ -20,7 +20,7 @@
 - [System Architecture](#system-architecture)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
+- [Getting Started](#getting-started)
 - [API Reference](#-api-reference)
 - [Districts Covered](#-districts-covered)
 - [Troubleshooting](#-troubleshooting)
@@ -137,97 +137,57 @@ agrivision-tn/
 
 ---
 
-## 🚀 Getting Started
-
-> ⚠️ You need **two terminals open at the same time** — one for backend, one for frontend.
+## Getting Started
 
 ### Prerequisites
 
-| Tool | Version |
-|---|---|
-| Python | 3.11+ |
-| Node.js | 18+ |
-| npm | comes with Node.js |
-
-Verify:
-```bash
-python --version
-node --version
-npm --version
-```
+- **Python**: 3.11+
+- **Node.js**: 18+ (includes `npm`)
 
 ---
 
-### Step 1 — Clone the Repository
+### Quick Launch (Windows)
 
-```bash
-git clone https://github.com/Aditthan-07/agrivision-tn.git
-cd agrivision-tn
-```
+Launch the application using the preconfigured helper scripts:
+1. `run_backend.bat` — Installs Python dependencies, trains machine learning models, and starts the FastAPI server.
+2. `run_frontend.bat` — Installs npm packages and boots the Next.js development server.
 
 ---
 
-### Step 2 — Backend Setup
+### Manual Setup
 
-In **Terminal 1**, install Python dependencies:
+#### 1. Clone Repository
+```bash
+git clone https://github.com/Aditthan-07/AgriVision-TN.git
+cd AgriVision-TN
+```
+
+#### 2. Backend & ML Setup
+In a dedicated terminal, prepare the backend environment and train model artifacts:
 
 ```bash
+# Install dependencies
 pip install -r api/requirements.txt
-```
 
----
-
-### Step 3 — Train the ML Models
-
-> ⏱️ Only needs to be done once. Takes 2–5 minutes.
-
-```bash
+# Generate synthetic dataset and train models (run once)
 python training/generate_data.py
 python training/train_yield_model.py
 python training/train_disease_model.py
-```
 
-Expected output:
-```
-✅ Generated 5000 records → datasets/tn_agriculture_data.csv
-✅ Champion: GradientBoosting with R²=0.97
-✅ Disease model saved → val_accuracy: 0.58
-```
-
----
-
-### Step 4 — Start the Backend Server
-
-```bash
+# Start FastAPI application
 python -m uvicorn api.main:app --reload --port 8000
 ```
+> API endpoints and interactive OpenAPI documentation will be live at `http://127.0.0.1:8000/docs`.
 
-Visit `http://127.0.0.1:8000/docs` to explore the API.
-
----
-
-### Step 5 — Frontend Setup
-
-Open **Terminal 2**:
+#### 3. Frontend Setup
+In a second terminal, install UI dependencies and run Next.js:
 
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-
-Open `http://localhost:3000` in your browser. The app is live! 🎉
-
----
-
-## 🪟 Windows Quick Start
-
-Double-click these batch scripts in order:
-
-| Script | What it does |
-|---|---|
-| `run_backend.bat` | Installs dependencies, trains models, starts API |
-| `run_frontend.bat` | Installs packages and starts Next.js |
+> Web client dashboard will be live at `http://localhost:3000`.
 
 ---
 
