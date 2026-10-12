@@ -16,7 +16,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Features](#-features)
+- [Key Features](#key-features)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
@@ -34,15 +34,22 @@ The platform bridges complex machine learning models with an intuitive, accessib
 
 ---
 
-## ✨ Features
+## Key Features
 
-| Feature | Description |
-|---|---|
-| 🌾 **Yield Prediction** | Input your district, crop, area & soil data → ML model predicts yield in tonnes + estimated revenue in ₹ |
-| 🔬 **Disease Detection** | Upload a crop leaf photo → CNN model identifies disease and recommends treatment (Tamil & English) |
-| 📋 **Farming Advisory** | Month-wise, district-specific advice on irrigation, fertilizers, and sowing |
-| 🏛️ **Government Schemes** | PM-KISAN, PMFBY, KCC and TN state schemes with direct apply links |
-| 📊 **District Dashboard** | Charts for zones, soil types, rainfall distribution across all 38 districts |
+- **Crop Yield Forecasting**  
+  Employs ensemble regression models (Random Forest & Gradient Boosting, $R^2 \approx 0.97$) trained on Tamil Nadu agro-statistical data. Predicts crop output in metric tonnes and estimates market revenue (₹) factoring in district conditions, soil varieties, cultivation acreage, and seasonal rainfall.
+
+- **Plant Leaf Disease Diagnosis**  
+  Integrates a deep learning computer vision pipeline based on a fine-tuned MobileNetV2 convolutional neural network. Enables rapid disease identification from leaf photographs and provides localized remediation advice in Tamil and English.
+
+- **Agro-Climatic Advisory**  
+  Delivers month-by-month, district-specific agronomic recommendations covering land preparation, sowing windows, irrigation frequency, and balanced fertilizer scheduling.
+
+- **Government Schemes Directory**  
+  Centralizes information on prominent national and state welfare schemes (PM-KISAN, PMFBY, Kisan Credit Card, and TN state-level benefits) with direct application links and eligibility checklists.
+
+- **District Analytics & Visualizations**  
+  Provides interactive visual breakdowns of agro-climatic zones, soil distribution, and rainfall metrics across all 38 districts of Tamil Nadu.
 
 ---
 
