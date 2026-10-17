@@ -127,40 +127,40 @@ run_frontend.bat
 
 ---
 
-### Manual Setup
+### Manual Installation
 
-#### 1. Clone Repository
+#### 1. Clone & Workspace Setup
 ```bash
 git clone https://github.com/Aditthan-07/AgriVision-TN.git
 cd AgriVision-TN
 ```
 
-#### 2. Backend & ML Setup
-In a dedicated terminal, prepare the backend environment and train model artifacts:
+#### 2. Backend API & Model Pipelines
+Initialize dependencies, synthesize regional records, and generate model weights:
 
 ```bash
-# Install dependencies
+# Install Python packages
 pip install -r api/requirements.txt
 
-# Generate synthetic dataset and train models (run once)
+# Generate dataset and train ML models (run once)
 python training/generate_data.py
 python training/train_yield_model.py
 python training/train_disease_model.py
 
-# Start FastAPI application
+# Launch FastAPI backend service
 python -m uvicorn api.main:app --reload --port 8000
 ```
-> API endpoints and interactive OpenAPI documentation will be live at `http://127.0.0.1:8000/docs`.
+*Interactive OpenAPI documentation will be accessible at `http://127.0.0.1:8000/docs`.*
 
-#### 3. Frontend Setup
-In a second terminal, install UI dependencies and run Next.js:
+#### 3. Frontend Web Interface
+In a separate terminal, install packages and start the Next.js development server:
 
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-> Web client dashboard will be live at `http://localhost:3000`.
+*Dashboard will be accessible at `http://localhost:3000`.*
 
 ---
 
