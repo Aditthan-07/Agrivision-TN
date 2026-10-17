@@ -12,29 +12,11 @@
   <a href="#license"><img src="https://img.shields.io/badge/License-MIT-2e7d32?style=flat-square" alt="License: MIT" /></a>
 </p>
 
-> A unified, AI-driven precision agriculture platform tailored for Tamil Nadu's agro-climatic zones, delivering localized crop yield forecasting, plant disease diagnostics, seasonal farm advisories, and welfare scheme navigation across all **38 districts**.
-
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [System Architecture](#system-architecture)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [API Reference](#api-reference)
-- [Districts Covered](#districts-covered)
-- [License](#license)
-
----
-
 ## Overview
 
-**AgriVision TN** is an end-to-end intelligent agricultural decision support system designed specifically for the farming ecosystem of Tamil Nadu. By synthesizing regional soil profiles, meteorological patterns, and historical crop data with modern machine learning and computer vision architectures, AgriVision TN equips farmers and extension workers with actionable, data-backed insights.
+**AgriVision TN** is an end-to-end precision agriculture and decision-support platform engineered for Tamil Nadu's farming ecosystem. By combining localized soil classifications, seasonal precipitation trends, and historical crop data with machine learning, the system provides farmers and agricultural officers with timely, data-backed insights.
 
-The platform bridges complex machine learning models with an intuitive, accessible user interface to help maximize crop productivity, minimize crop loss through timely disease detection, and connect growers directly with vital government welfare initiatives.
+From forecasting harvest yields and diagnosing crop leaf pathologies to delivering agro-climatic seasonal advisories and centralizing state welfare schemes, AgriVision TN unifies modern agricultural intelligence across all **38 districts**.
 
 ---
 
