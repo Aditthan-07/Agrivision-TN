@@ -166,19 +166,17 @@ npm run dev
 
 ## API Reference
 
-Interactive API Docs (Swagger UI): `http://127.0.0.1:8000/docs`  
-Alternative Docs (ReDoc): `http://127.0.0.1:8000/redoc`
+The FastAPI backend exposes RESTful endpoints with automatic schema validation and interactive documentation at `http://127.0.0.1:8000/docs`.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/` | Service metadata and district coverage status |
-| `GET` | `/health` | Application health and operational status check |
-| `POST` | `/api/yield/predict` | Predict crop yield (tonnes) and estimated gross revenue (₹) |
-| `GET` | `/api/yield/districts` | Retrieve list and profiles of all 38 districts |
-| `POST` | `/api/disease/detect` | Multipart image upload for MobileNetV2 leaf disease classification |
-| `POST` | `/api/advisory/get` | Retrieve localized, monthly crop management advisories |
-| `GET` | `/api/schemes/all` | List active state and central agricultural schemes |
-| `GET` | `/api/stats/overview` | Fetch district-wide statistics for charts and dashboard |
+| Method | Endpoint | Description | Request / Payload |
+|---|---|---|---|
+| `GET` | `/health` | Service health check and status check | None |
+| `POST` | `/api/yield/predict` | Predicts crop yield (tonnes) and revenue (₹) | JSON (`district`, `crop`, `area`, `soil`, `rainfall`) |
+| `GET` | `/api/yield/districts` | Retrieves list of all 38 supported districts | None |
+| `POST` | `/api/disease/detect` | Classifies leaf disease via MobileNetV2 CNN | Multipart `image` file |
+| `POST` | `/api/advisory/get` | Returns monthly agronomic advisories | JSON (`district`, `month`, `crop`) |
+| `GET` | `/api/schemes/all` | Lists central & Tamil Nadu farmer welfare schemes | None |
+| `GET` | `/api/stats/overview` | Aggregates metrics for the analytics dashboard | None |
 
 ---
 
