@@ -12,6 +12,18 @@
   <a href="#license"><img src="https://img.shields.io/badge/License-MIT-2e7d32?style=flat-square" alt="License: MIT" /></a>
 </p>
 
+<p align="center">
+  <a href="#overview">Overview</a> &nbsp;•&nbsp;
+  <a href="#key-features">Key Features</a> &nbsp;•&nbsp;
+  <a href="#system-architecture">Architecture</a> &nbsp;•&nbsp;
+  <a href="#tech-stack">Tech Stack</a> &nbsp;•&nbsp;
+  <a href="#getting-started">Getting Started</a> &nbsp;•&nbsp;
+  <a href="#api-reference">API Reference</a> &nbsp;•&nbsp;
+  <a href="#districts-covered">Districts</a>
+</p>
+
+---
+
 ## Overview
 
 **AgriVision TN** is an end-to-end precision agriculture and decision-support platform engineered for Tamil Nadu's farming ecosystem. By combining localized soil classifications, seasonal precipitation trends, and historical crop data with machine learning, the system provides farmers and agricultural officers with timely, data-backed insights.
