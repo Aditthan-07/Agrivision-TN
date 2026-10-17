@@ -1,6 +1,10 @@
+<div align="center">
+
 # AgriVision TN
 
-**Smart Crop & Farmer Advisory System for Tamil Nadu**
+**Intelligent Crop & Farmer Advisory Platform for Tamil Nadu**
+
+</div>
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-1.0.0-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
