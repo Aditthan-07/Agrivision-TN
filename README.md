@@ -106,8 +106,10 @@ AgriVision-TN/
 
 ### Prerequisites
 
-- **Python**: 3.11+
-- **Node.js**: 18+ (includes `npm`)
+| Runtime | Version | Verification Command |
+|---|---|---|
+| **Python** | 3.11+ | `python --version` |
+| **Node.js** | 18.x+ (with `npm`) | `node -v && npm -v` |
 
 ---
 
