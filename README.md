@@ -115,9 +115,15 @@ AgriVision-TN/
 
 ### Quick Launch (Windows)
 
-Launch the application using the preconfigured helper scripts:
-1. `run_backend.bat` — Installs Python dependencies, trains machine learning models, and starts the FastAPI server.
-2. `run_frontend.bat` — Installs npm packages and boots the Next.js development server.
+Preconfigured batch scripts automate dependency installation, ML model training, and service startup:
+
+```cmd
+:: Terminal 1: Prepare environment, train ML models, and start FastAPI (http://localhost:8000)
+run_backend.bat
+
+:: Terminal 2: Install UI dependencies and start Next.js dev server (http://localhost:3000)
+run_frontend.bat
+```
 
 ---
 
