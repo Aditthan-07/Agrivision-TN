@@ -196,10 +196,10 @@ AgriVision TN provides localized models and datasets covering all **38 administr
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
 
 ---
 
-<div align="center">
-  <sub>Developed by <a href="https://github.com/Aditthan-07">Aditthan J K</a> • Built for sustainable precision agriculture in Tamil Nadu</sub>
-</div>
+<p align="center">
+  <sub>Developed by <a href="https://github.com/Aditthan-07">Aditthan-07</a> • Dedicated to advancing precision agriculture in Tamil Nadu</sub>
+</p>
