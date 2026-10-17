@@ -54,23 +54,23 @@ From forecasting harvest yields and diagnosing crop leaf pathologies to deliveri
 ## System Architecture
 
 ```text
-┌────────────────────────────────────────────────────────┐
-│               Frontend (Next.js 14 / React 18)         │
-│         Tailwind CSS  •  Recharts  •  Lucide Icons      │
-└───────────────────────────┬────────────────────────────┘
-                            │ REST API (JSON / Multipart)
-                            ▼
-┌────────────────────────────────────────────────────────┐
-│                Backend API (FastAPI / Uvicorn)         │
-│          Pydantic Schemas  •  CORS  •  Static Assets   │
-└─────────────┬───────────────────────────┬──────────────┘
-              │                           │
-              ▼                           ▼
-┌───────────────────────────┐ ┌──────────────────────────┐
-│  Crop Yield Regression    │ │  Plant Leaf Diagnostics  │
-│  Random Forest / GBDT     │ │  MobileNetV2 CNN         │
-│  (scikit-learn, R²≈0.97)  │ │  (TensorFlow / Keras)    │
-└───────────────────────────┘ └──────────────────────────┘
+┌──────────────────────────────────────────────────────────────────┐
+│                   Web Client (Next.js 14 / React 18)             │
+│        Tailwind CSS  •  Recharts Visualizations  •  Lucide UI    │
+└─────────────────────────────────┬────────────────────────────────┘
+                                  │ HTTP / REST (JSON & Multipart)
+                                  ▼
+┌──────────────────────────────────────────────────────────────────┐
+│                  Application API (FastAPI / Uvicorn)             │
+│          Pydantic Schemas  •  CORS Handler  •  Static Files      │
+└──────────────┬──────────────────┬─────────────────┬──────────────┘
+               │                  │                 │
+               ▼                  ▼                 ▼
+ ┌────────────────────────┐ ┌───────────────┐ ┌────────────────────┐
+ │ Yield Predictor Engine │ │ Leaf Analysis │ │ Regional Knowledge │
+ │ Random Forest / GBDT   │ │ MobileNetV2   │ │ 38 Districts DB    │
+ │ scikit-learn (R²≈0.97) │ │ Deep CNN      │ │ Seasonal Advisory  │
+ └────────────────────────┘ └───────────────┘ └────────────────────┘
 ```
 
 ---
