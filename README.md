@@ -90,20 +90,14 @@ From forecasting harvest yields and diagnosing crop leaf pathologies to deliveri
 
 ```text
 AgriVision-TN/
-├── api/                        # FastAPI application & REST routing
-│   ├── main.py                 # API entry point & CORS configuration
-│   ├── requirements.txt        # Backend dependencies
-│   └── routers/                # Endpoints (yield, disease, advisory, schemes, stats)
-├── datasets/                   # Tamil Nadu agro-climatic data & 38 district profiles
-├── frontend/                   # Next.js 14 client application
-│   └── src/
-│       ├── app/                # App router views (advisory, dashboard, disease, schemes, yield)
-│       ├── components/         # Shared UI components
-│       └── lib/                # API client configuration
-├── models/                     # Trained ML model weights and class schemas
-├── training/                   # Model training and synthetic dataset pipelines
-├── run_backend.bat             # One-click Windows startup script (backend)
-└── run_frontend.bat            # One-click Windows startup script (frontend)
+├── api/                   # FastAPI backend service, schemas, and REST routers
+│   ├── routers/           # Domain endpoints: yield, disease, advisory, schemes, stats
+│   └── main.py            # Application entrypoint, CORS, and static mount
+├── frontend/              # Next.js 14 frontend web client
+│   └── src/app/           # App Router pages: advisory, dashboard, disease, schemes, yield
+├── datasets/              # Tamil Nadu agricultural datasets & 38 district profiles
+├── models/                # Serialized model weights (.pkl, .keras) and class indices
+└── training/              # Data synthesis and model training pipelines
 ```
 
 ---
