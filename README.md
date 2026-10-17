@@ -182,15 +182,15 @@ The FastAPI backend exposes RESTful endpoints with automatic schema validation a
 
 ## Districts Covered
 
-AgriVision TN provides dedicated data models across all 38 districts of Tamil Nadu, grouped by agro-climatic zones:
+AgriVision TN provides localized models and datasets covering all **38 administrative districts** of Tamil Nadu across 5 major agro-climatic zones:
 
-| Zone | Districts |
-|---|---|
-| **Cauvery Delta** | Thanjavur, Tiruvarur, Nagapattinam, Mayiladuthurai |
-| **Western** | Coimbatore, Erode, Tiruppur, Nilgiris |
-| **Central** | Salem, Namakkal, Karur, Tiruchirappalli, Perambalur, Ariyalur, Pudukkottai |
-| **Southern** | Madurai, Dindigul, Theni, Tirunelveli, Thoothukudi, Kanyakumari, Sivaganga, Ramanathapuram, Virudhunagar, Tenkasi |
-| **North Eastern** | Vellore, Tiruvannamalai, Villupuram, Cuddalore, Dharmapuri, Krishnagiri, Kancheepuram, Chengalpattu, Tiruvallur, Chennai, Ranipet, Tirupathur, Kallakurichi |
+| Agro-Climatic Zone | Count | Districts Included |
+|---|:---:|---|
+| **Cauvery Delta** | 4 | Thanjavur, Tiruvarur, Nagapattinam, Mayiladuthurai |
+| **Western Zone** | 4 | Coimbatore, Erode, Tiruppur, Nilgiris |
+| **Central Zone** | 7 | Salem, Namakkal, Karur, Tiruchirappalli, Perambalur, Ariyalur, Pudukkottai |
+| **Southern Zone** | 10 | Madurai, Dindigul, Theni, Tirunelveli, Thoothukudi, Kanyakumari, Sivaganga, Ramanathapuram, Virudhunagar, Tenkasi |
+| **North Eastern Zone** | 13 | Vellore, Tiruvannamalai, Villupuram, Cuddalore, Dharmapuri, Krishnagiri, Kancheepuram, Chengalpattu, Tiruvallur, Chennai, Ranipet, Tirupathur, Kallakurichi |
 
 ---
 
