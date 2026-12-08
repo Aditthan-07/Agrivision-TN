@@ -1,43 +1,50 @@
-from fastapi import APIRouter
-from pydantic import BaseModel
-import pickle
-import numpy as np
+from functools import lru_cache
 import os
+from pathlib import Path
+import pickle
 import sys
+from typing import Optional
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+from fastapi import APIRouter, HTTPException
+import numpy as np
+from pydantic import BaseModel, Field
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+MODELS_DIR = BASE_DIR / "models"
+sys.path.insert(0, str(BASE_DIR))
 from datasets.tn_districts import DISTRICT_PROFILES, CROP_INFO
 
 router = APIRouter()
 
+@lru_cache(maxsize=1)
 def load_models():
     try:
-        model = pickle.load(open("models/yield_model.pkl", "rb"))
-        scaler = pickle.load(open("models/yield_scaler.pkl", "rb"))
-        le_crop = pickle.load(open("models/crop_encoder.pkl", "rb"))
-        le_district = pickle.load(open("models/district_encoder.pkl", "rb"))
-        return model, scaler, le_crop, le_district
-    except:
+        artifacts = []
+        for name in ("yield_model.pkl", "yield_scaler.pkl", "crop_encoder.pkl", "district_encoder.pkl"):
+            with open(MODELS_DIR / name, "rb") as f:
+                artifacts.append(pickle.load(f))
+        return tuple(artifacts)
+    except Exception:
         return None, None, None, None
 
 class YieldRequest(BaseModel):
     district: str
     crop: str
-    area_hectares: float
-    rainfall_mm: float = None
-    temperature_c: float = 28.0
-    soil_ph: float = 6.5
-    nitrogen_kg_ha: float = 200.0
-    phosphorus_kg_ha: float = 60.0
-    potassium_kg_ha: float = 150.0
+    area_hectares: float = Field(..., gt=0)
+    rainfall_mm: Optional[float] = Field(None, ge=0)
+    temperature_c: float = Field(28.0, ge=-10.0, le=60.0)
+    soil_ph: float = Field(6.5, ge=0.0, le=14.0)
+    nitrogen_kg_ha: float = Field(200.0, ge=0.0)
+    phosphorus_kg_ha: float = Field(60.0, ge=0.0)
+    potassium_kg_ha: float = Field(150.0, ge=0.0)
 
 @router.post("/predict")
 def predict_yield(req: YieldRequest):
     profile = DISTRICT_PROFILES.get(req.district)
     if not profile:
-        return {"error": f"District '{req.district}' not found"}
+        raise HTTPException(status_code=404, detail=f"District '{req.district}' not found")
 
-    rainfall = req.rainfall_mm if req.rainfall_mm else profile["avg_rainfall_mm"]
+    rainfall = req.rainfall_mm if req.rainfall_mm is not None else profile["avg_rainfall_mm"]
 
     model, scaler, le_crop, le_district = load_models()
 
