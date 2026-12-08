@@ -26,6 +26,7 @@ export default function Navbar() {
         <div className="flex items-center gap-1">
           {links.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href}
+              aria-current={path === href ? "page" : undefined}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all
                 ${path === href ? "bg-green-50 text-green-700" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"}`}>
               <Icon className="w-4 h-4" />

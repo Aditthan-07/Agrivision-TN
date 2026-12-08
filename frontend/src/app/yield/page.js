@@ -2,7 +2,7 @@
 import { useState } from "react"
 import Navbar from "@/components/Navbar"
 import { Leaf, TrendingUp, IndianRupee, Droplets, Calendar } from "lucide-react"
-import { api } from "@/lib/api"
+import { api, formatApiError } from "@/lib/api"
 
 const DISTRICTS = ["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kancheepuram","Kanyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Villupuram","Virudhunagar"]
 const CROPS = ["Paddy","Banana","Sugarcane","Maize","Cotton","Groundnut","Turmeric","Coconut","Mango","Tapioca","Pulses","Chilli","Tomato","Tea","Coffee","Vegetables","Flowers","Jasmine","Cardamom"]
@@ -16,12 +16,17 @@ export default function YieldPage() {
   const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value })
 
   const predict = async () => {
+    const area = parseFloat(form.area_hectares)
+    if (!Number.isFinite(area) || area <= 0) {
+      setError("Area must be a positive number of hectares.")
+      return
+    }
     setLoading(true); setError(""); setResult(null)
     try {
       const { data } = await api.post("/api/yield/predict", {
         ...form,
-        area_hectares: parseFloat(form.area_hectares),
-        rainfall_mm: form.rainfall_mm ? parseFloat(form.rainfall_mm) : null,
+        area_hectares: area,
+        rainfall_mm: form.rainfall_mm !== "" ? parseFloat(form.rainfall_mm) : null,
         temperature_c: parseFloat(form.temperature_c),
         soil_ph: parseFloat(form.soil_ph),
         nitrogen_kg_ha: parseFloat(form.nitrogen_kg_ha),
@@ -34,7 +39,7 @@ export default function YieldPage() {
         setResult(data)
       }
     } catch (e) {
-      setError(e?.response?.data?.detail || "Could not connect to API. Make sure the backend is running.")
+      setError(formatApiError(e, "Could not connect to API. Make sure the backend is running."))
     }
     setLoading(false)
   }

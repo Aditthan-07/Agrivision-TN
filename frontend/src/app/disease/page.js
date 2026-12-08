@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react"
 import Navbar from "@/components/Navbar"
 import { Bug, Upload, AlertTriangle, CheckCircle, X } from "lucide-react"
-import { api } from "@/lib/api"
+import { api, formatApiError } from "@/lib/api"
 
 const severityConfig = {
   None:     { color: "text-green-700 bg-green-50 border-green-200",  icon: CheckCircle },
@@ -46,7 +46,7 @@ export default function DiseasePage() {
         setResult(data)
       }
     } catch (err) {
-      setError(err?.response?.data?.detail || "Could not connect to API. Make sure the backend is running.")
+      setError(formatApiError(err, "Could not connect to API. Make sure the backend is running."))
     }
     setLoading(false)
   }
