@@ -3,27 +3,28 @@ import { useState, useEffect } from "react"
 import Navbar from "@/components/Navbar"
 import { BarChart3, MapPin } from "lucide-react"
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts"
-import axios from "axios"
+import { api } from "@/lib/api"
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 const PIE_COLORS = ["#22c55e","#16a34a","#f59e0b","#3b82f6","#8b5cf6","#ef4444"]
 
 export default function DashboardPage() {
   const [overview, setOverview] = useState(null)
   const [districts, setDistricts] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
 
   useEffect(() => {
     Promise.all([
-      axios.get(`${API}/api/stats/overview`),
-      axios.get(`${API}/api/stats/all-districts`),
+      api.get("/api/stats/overview"),
+      api.get("/api/stats/all-districts"),
     ]).then(([ov, dists]) => {
       setOverview(ov.data)
       setDistricts(dists.data.districts)
-    }).catch(() => {}).finally(() => setLoading(false))
+    }).catch(() => setError("Could not load district statistics. Make sure the backend is running.")).finally(() => setLoading(false))
   }, [])
 
   if (loading) return <div className="min-h-screen"><Navbar /><div className="text-center py-20 text-gray-400">Loading dashboard...</div></div>
+  if (error) return <div className="min-h-screen"><Navbar /><div className="max-w-3xl mx-auto px-4 py-20 text-center text-red-500">{error}</div></div>
 
   const zoneData = overview ? Object.entries(overview.zones).map(([k, v]) => ({ name: k, value: v })) : []
   const soilData = overview ? Object.entries(overview.soil_types).map(([k, v]) => ({ name: k, districts: v })) : []

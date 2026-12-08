@@ -1,10 +1,8 @@
 "use client"
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import Navbar from "@/components/Navbar"
 import { Bug, Upload, AlertTriangle, CheckCircle, X } from "lucide-react"
-import axios from "axios"
-
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+import { api } from "@/lib/api"
 
 const severityConfig = {
   None:     { color: "text-green-700 bg-green-50 border-green-200",  icon: CheckCircle },
@@ -22,6 +20,12 @@ export default function DiseasePage() {
   const [dragging, setDragging] = useState(false)
   const inputRef = useRef()
 
+  useEffect(() => {
+    return () => {
+      if (preview) URL.revokeObjectURL(preview)
+    }
+  }, [preview])
+
   const handleFile = f => {
     if (!f) return
     setFile(f)
@@ -35,10 +39,14 @@ export default function DiseasePage() {
     const fd = new FormData()
     fd.append("file", file)
     try {
-      const { data } = await axios.post(`${API}/api/disease/detect`, fd)
-      setResult(data)
-    } catch {
-      setError("Could not connect to API. Make sure the backend is running.")
+      const { data } = await api.post("/api/disease/detect", fd)
+      if (data?.error) {
+        setError(data.error)
+      } else {
+        setResult(data)
+      }
+    } catch (err) {
+      setError(err?.response?.data?.detail || "Could not connect to API. Make sure the backend is running.")
     }
     setLoading(false)
   }
@@ -96,7 +104,7 @@ export default function DiseasePage() {
                       {result.severity === "None" ? "Healthy" : result.severity}
                     </span>
                   </div>
-                  <h2 className="text-2xl font-bold text-gray-900 capitalize">{result.disease.replace("_", " ")}</h2>
+                  <h2 className="text-2xl font-bold text-gray-900 capitalize">{result.disease?.replaceAll("_", " ")}</h2>
                   <p className="text-sm text-gray-500">{result.tamil_name}</p>
                   <div className="flex items-center gap-2 mt-2">
                     <div className="flex-1 bg-gray-100 rounded-full h-2">
