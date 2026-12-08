@@ -64,7 +64,7 @@ def predict_yield(req: YieldRequest):
                 req.potassium_kg_ha, req.area_hectares
             ]])
             features_s = scaler.transform(features)
-            yield_per_ha = float(model.predict(features_s)[0])
+            yield_per_ha = max(0.0, float(model.predict(features_s)[0]))
         except Exception as e:
             yield_per_ha = _rule_based_yield(req.crop, rainfall, profile)
     else:
