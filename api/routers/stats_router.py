@@ -1,6 +1,10 @@
-from fastapi import APIRouter
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+from pathlib import Path
+import sys
+
+from fastapi import APIRouter, HTTPException
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BASE_DIR))
 from datasets.tn_districts import DISTRICT_PROFILES
 
 router = APIRouter()
@@ -35,7 +39,7 @@ def get_overview():
 def get_district_stats(district_name: str):
     profile = DISTRICT_PROFILES.get(district_name)
     if not profile:
-        return {"error": "District not found"}
+        raise HTTPException(status_code=404, detail="District not found")
     return {
         "district": district_name,
         **profile,

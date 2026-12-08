@@ -1,7 +1,11 @@
-from fastapi import APIRouter
-from pydantic import BaseModel
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
+from pathlib import Path
+import sys
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BASE_DIR))
 from datasets.tn_districts import DISTRICT_PROFILES, CROP_INFO, GOVT_SCHEMES
 
 router = APIRouter()
@@ -9,8 +13,8 @@ router = APIRouter()
 class AdvisoryRequest(BaseModel):
     district: str
     crop: str
-    month: int
-    soil_ph: float = 6.5
+    month: int = Field(..., ge=1, le=12)
+    soil_ph: float = Field(6.5, ge=0.0, le=14.0)
 
 MONTHLY_ADVICE = {
     1:  "January: Good time for Rabi crop harvesting. Prepare land for summer crops. Apply organic manure.",
@@ -31,7 +35,7 @@ MONTHLY_ADVICE = {
 def get_advisory(req: AdvisoryRequest):
     profile = DISTRICT_PROFILES.get(req.district)
     if not profile:
-        return {"error": f"District '{req.district}' not found"}
+        raise HTTPException(status_code=404, detail=f"District '{req.district}' not found")
 
     crop_data = CROP_INFO.get(req.crop, {})
     advice_lines = []
