@@ -92,22 +92,29 @@ try:
     val_data = val_gen.flow_from_directory("datasets/disease_images/val", target_size=(224, 224), batch_size=16)
 
     class_indices = train_data.class_indices
-    json.dump(class_indices, open("models/disease_classes.json", "w"))
+    os.makedirs("models", exist_ok=True)
+    with open("models/disease_classes.json", "w", encoding="utf-8") as f:
+        json.dump(class_indices, f)
 
     history = model.fit(train_data, epochs=5, validation_data=val_data, verbose=1)
 
-    os.makedirs("models", exist_ok=True)
     model.save("models/disease_model.keras")
 
     final_acc = history.history["val_accuracy"][-1]
     print(f"\nDisease model saved → val_accuracy: {final_acc:.4f}")
-    json.dump({"val_accuracy": round(float(final_acc), 4), "classes": list(class_indices.keys())},
-              open("models/disease_metrics.json", "w"), indent=2)
+    with open("models/disease_metrics.json", "w", encoding="utf-8") as f:
+        json.dump({"val_accuracy": round(float(final_acc), 4), "classes": list(class_indices.keys())}, f, indent=2)
 
 except Exception as e:
     print(f"\nTensorFlow training skipped: {e}")
     print("API will use rule-based fallback for disease detection.")
-    classes = list(DISEASES.keys())
-    json.dump({i: c for i, c in enumerate(classes)}, open("models/disease_classes.json", "w"))
-    json.dump({"val_accuracy": 0.0, "classes": classes, "mode": "fallback"}, open("models/disease_metrics.json", "w"), indent=2)
-    print("Fallback class map saved.")
+    if os.path.exists("models/disease_model.keras") and os.path.exists("models/disease_classes.json"):
+        print("Preserving existing trained disease model artifacts.")
+    else:
+        os.makedirs("models", exist_ok=True)
+        classes = list(DISEASES.keys())
+        with open("models/disease_classes.json", "w", encoding="utf-8") as f:
+            json.dump({c: i for i, c in enumerate(classes)}, f)
+        with open("models/disease_metrics.json", "w", encoding="utf-8") as f:
+            json.dump({"val_accuracy": 0.0, "classes": classes, "mode": "fallback"}, f, indent=2)
+        print("Fallback class map saved.")
