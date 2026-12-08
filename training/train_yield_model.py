@@ -55,11 +55,16 @@ for name, model in models.items():
         best_name = name
 
 os.makedirs("models", exist_ok=True)
-pickle.dump(best_model, open("models/yield_model.pkl", "wb"))
-pickle.dump(scaler, open("models/yield_scaler.pkl", "wb"))
-pickle.dump(le_crop, open("models/crop_encoder.pkl", "wb"))
-pickle.dump(le_district, open("models/district_encoder.pkl", "wb"))
-json.dump(results, open("models/yield_metrics.json", "w"), indent=2)
+for filename, artifact in (
+    ("models/yield_model.pkl", best_model),
+    ("models/yield_scaler.pkl", scaler),
+    ("models/crop_encoder.pkl", le_crop),
+    ("models/district_encoder.pkl", le_district),
+):
+    with open(filename, "wb") as f:
+        pickle.dump(artifact, f)
+with open("models/yield_metrics.json", "w", encoding="utf-8") as f:
+    json.dump(results, f, indent=2)
 
 print(f"\nChampion: {best_name} with R²={best_r2:.4f}")
 print("Models saved to models/")
