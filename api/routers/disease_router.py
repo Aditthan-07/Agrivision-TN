@@ -1,11 +1,20 @@
-from fastapi import APIRouter, UploadFile, File
-import numpy as np
+from functools import lru_cache
+import io
 import json
 import os
-import uuid
+from pathlib import Path
 import random
+import uuid
+
+from fastapi import APIRouter, File, HTTPException, UploadFile
+import numpy as np
 
 router = APIRouter()
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+MODELS_DIR = BASE_DIR / "models"
+UPLOADS_DIR = BASE_DIR / "static" / "uploads"
+ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 
 DISEASE_INFO = {
     "healthy": {
@@ -40,41 +49,64 @@ DISEASE_INFO = {
     },
 }
 
+@lru_cache(maxsize=1)
 def load_model():
     try:
         import tensorflow as tf
-        model = tf.keras.models.load_model("models/disease_model.keras")
-        classes = json.load(open("models/disease_classes.json"))
-        inv_classes = {v: k for k, v in classes.items()}
+        model_path = MODELS_DIR / "disease_model.keras"
+        classes_path = MODELS_DIR / "disease_classes.json"
+        if not model_path.exists() or not classes_path.exists():
+            return None, None
+        model = tf.keras.models.load_model(str(model_path))
+        with open(classes_path, "r", encoding="utf-8") as f:
+            classes = json.load(f)
+        if all(str(k).isdigit() for k in classes):
+            inv_classes = {int(k): v for k, v in classes.items()}
+        else:
+            inv_classes = {int(v): k for k, v in classes.items()}
         return model, inv_classes
-    except:
+    except Exception:
         return None, None
 
 @router.post("/detect")
 async def detect_disease(file: UploadFile = File(...)):
-    ext = file.filename.split(".")[-1].lower()
-    if ext not in ["jpg", "jpeg", "png", "webp"]:
-        return {"error": "Only JPG, PNG, WEBP images accepted"}
+    filename_in = file.filename or ""
+    if "." not in filename_in:
+        raise HTTPException(status_code=400, detail="Only JPG, PNG, WEBP images accepted")
+    ext = filename_in.rsplit(".", 1)[-1].lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(status_code=400, detail="Only JPG, PNG, WEBP images accepted")
 
+    raw_bytes = await file.read()
+    if not raw_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded image file is empty")
+
+    from PIL import Image
+    try:
+        with Image.open(io.BytesIO(raw_bytes)) as verify_img:
+            verify_img.verify()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid or corrupted image file")
+
+    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
     filename = f"{uuid.uuid4().hex}.{ext}"
-    filepath = f"static/uploads/{filename}"
+    filepath = UPLOADS_DIR / filename
     with open(filepath, "wb") as f:
-        f.write(await file.read())
+        f.write(raw_bytes)
 
     model, inv_classes = load_model()
 
-    if model:
+    if model and inv_classes:
         try:
-            from PIL import Image
-            import tensorflow as tf
-            img = Image.open(filepath).resize((224, 224))
-            arr = np.array(img) / 255.0
+            with Image.open(filepath) as img_src:
+                img = img_src.convert("RGB").resize((224, 224))
+            arr = np.array(img, dtype=np.float32) / 255.0
             arr = np.expand_dims(arr, 0)
             preds = model.predict(arr)[0]
             pred_idx = int(np.argmax(preds))
             disease = inv_classes[pred_idx]
             confidence = float(np.max(preds))
-        except Exception as e:
+        except Exception:
             disease, confidence = _fallback_detect()
     else:
         disease, confidence = _fallback_detect()
