@@ -6,9 +6,10 @@
 
 </div>
 <p align="center">
-  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js" alt="Next.js 14" /></a>
+  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js" alt="Next.js 16" /></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-1.0.0-009688?style=flat-square&logo=fastapi" alt="FastAPI" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" /></a>
+  <a href="https://github.com/Aditthan-07/Agrivision-TN/actions/workflows/ci.yml"><img src="https://github.com/Aditthan-07/Agrivision-TN/actions/workflows/ci.yml/badge.svg" alt="AgriVision TN CI" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/License-MIT-2e7d32?style=flat-square" alt="License: MIT" /></a>
 </p>
 
@@ -55,7 +56,7 @@ From forecasting harvest yields and diagnosing crop leaf pathologies to deliveri
 
 ```text
 ┌──────────────────────────────────────────────────────────────────┐
-│                   Web Client (Next.js 14 / React 18)             │
+│                   Web Client (Next.js 16 / React 18)             │
 │        Tailwind CSS  •  Recharts Visualizations  •  Lucide UI    │
 └─────────────────────────────────┬────────────────────────────────┘
                                   │ HTTP / REST (JSON & Multipart)
@@ -79,7 +80,7 @@ From forecasting harvest yields and diagnosing crop leaf pathologies to deliveri
 
 | Domain | Core Stack | Functionality |
 |---|---|---|
-| **Frontend Client** | Next.js 14, React 18, Tailwind CSS, Recharts | Responsive App Router interface, dynamic data charts, and Lucide UI |
+| **Frontend Client** | Next.js 16, React 18, Tailwind CSS, Recharts | Responsive App Router interface, dynamic data charts, and Lucide UI |
 | **Backend Service** | FastAPI, Uvicorn, Pydantic | High-performance asynchronous REST API with OpenAPI validation |
 | **Machine Learning** | scikit-learn, TensorFlow, Keras (MobileNetV2) | Ensemble crop yield modeling ($R^2 \approx 0.97$) and leaf disease vision inference |
 | **Data Processing** | Pandas, NumPy, Pillow | Agro-climatic dataset pipelines, feature scaling, and leaf image transforms |
@@ -93,10 +94,11 @@ AgriVision-TN/
 ├── api/                   # FastAPI backend service, schemas, and REST routers
 │   ├── routers/           # Domain endpoints: yield, disease, advisory, schemes, stats
 │   └── main.py            # Application entrypoint, CORS, and static mount
-├── frontend/              # Next.js 14 frontend web client
+├── frontend/              # Next.js 16 frontend web client
 │   └── src/app/           # App Router pages: advisory, dashboard, disease, schemes, yield
 ├── datasets/              # Tamil Nadu agricultural datasets & 38 district profiles
 ├── models/                # Serialized model weights (.pkl, .keras) and class indices
+├── tests/                 # FastAPI endpoint & validation test suite (pytest)
 └── training/              # Data synthesis and model training pipelines
 ```
 
@@ -149,6 +151,9 @@ python training/train_disease_model.py
 
 # Launch FastAPI backend service
 python -m uvicorn api.main:app --reload --port 8000
+
+# Run backend API test suite
+python -m pytest tests -v
 ```
 *Interactive OpenAPI documentation will be accessible at `http://127.0.0.1:8000/docs`.*
 
