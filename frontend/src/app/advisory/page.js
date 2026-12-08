@@ -2,9 +2,7 @@
 import { useState } from "react"
 import Navbar from "@/components/Navbar"
 import { MessageSquare, CloudRain, Sprout, CheckCircle, AlertTriangle } from "lucide-react"
-import axios from "axios"
-
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+import { api } from "@/lib/api"
 const DISTRICTS = ["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kancheepuram","Kanyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Villupuram","Virudhunagar"]
 const CROPS = ["Paddy","Banana","Sugarcane","Maize","Cotton","Groundnut","Turmeric","Coconut","Mango","Tapioca","Pulses","Chilli","Tomato","Tea","Coffee","Vegetables","Flowers","Jasmine","Cardamom"]
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
@@ -18,9 +16,15 @@ export default function AdvisoryPage() {
   const getAdvisory = async () => {
     setLoading(true); setError("")
     try {
-      const { data } = await axios.post(`${API}/api/advisory/get`, { ...form, month: parseInt(form.month), soil_ph: parseFloat(form.soil_ph) })
-      setResult(data)
-    } catch { setError("Could not connect to API.") }
+      const { data } = await api.post("/api/advisory/get", { ...form, month: parseInt(form.month, 10), soil_ph: parseFloat(form.soil_ph) })
+      if (data?.error) {
+        setError(data.error)
+      } else {
+        setResult(data)
+      }
+    } catch (err) {
+      setError(err?.response?.data?.detail || "Could not connect to API.")
+    }
     setLoading(false)
   }
 

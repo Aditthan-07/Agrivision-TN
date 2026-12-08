@@ -2,20 +2,22 @@
 import { useState, useEffect } from "react"
 import Navbar from "@/components/Navbar"
 import { BookOpen, ExternalLink } from "lucide-react"
-import axios from "axios"
-
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+import { api } from "@/lib/api"
 
 const colors = ["bg-green-100 text-green-700","bg-blue-100 text-blue-700","bg-amber-100 text-amber-700","bg-purple-100 text-purple-700","bg-red-100 text-red-700","bg-teal-100 text-teal-700"]
 
 export default function SchemesPage() {
   const [schemes, setSchemes] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
 
   useEffect(() => {
-    axios.get(`${API}/api/schemes/all`)
+    api.get("/api/schemes/all")
       .then(({ data }) => setSchemes(data.schemes))
-      .catch(() => setSchemes([]))
+      .catch(() => {
+        setSchemes([])
+        setError("Could not load schemes. Make sure the backend is running.")
+      })
       .finally(() => setLoading(false))
   }, [])
 
@@ -35,6 +37,8 @@ export default function SchemesPage() {
 
         {loading ? (
           <div className="text-center py-16 text-gray-400">Loading schemes...</div>
+        ) : error ? (
+          <div className="text-center py-16 text-red-500">{error}</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {schemes.map((s, i) => (

@@ -2,9 +2,7 @@
 import { useState } from "react"
 import Navbar from "@/components/Navbar"
 import { Leaf, TrendingUp, IndianRupee, Droplets, Calendar } from "lucide-react"
-import axios from "axios"
-
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+import { api } from "@/lib/api"
 
 const DISTRICTS = ["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kancheepuram","Kanyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Villupuram","Virudhunagar"]
 const CROPS = ["Paddy","Banana","Sugarcane","Maize","Cotton","Groundnut","Turmeric","Coconut","Mango","Tapioca","Pulses","Chilli","Tomato","Tea","Coffee","Vegetables","Flowers","Jasmine","Cardamom"]
@@ -20,7 +18,7 @@ export default function YieldPage() {
   const predict = async () => {
     setLoading(true); setError(""); setResult(null)
     try {
-      const { data } = await axios.post(`${API}/api/yield/predict`, {
+      const { data } = await api.post("/api/yield/predict", {
         ...form,
         area_hectares: parseFloat(form.area_hectares),
         rainfall_mm: form.rainfall_mm ? parseFloat(form.rainfall_mm) : null,
@@ -30,9 +28,13 @@ export default function YieldPage() {
         phosphorus_kg_ha: parseFloat(form.phosphorus_kg_ha),
         potassium_kg_ha: parseFloat(form.potassium_kg_ha),
       })
-      setResult(data)
+      if (data?.error) {
+        setError(data.error)
+      } else {
+        setResult(data)
+      }
     } catch (e) {
-      setError("Could not connect to API. Make sure the backend is running.")
+      setError(e?.response?.data?.detail || "Could not connect to API. Make sure the backend is running.")
     }
     setLoading(false)
   }
