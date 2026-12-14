@@ -182,6 +182,8 @@ The FastAPI backend exposes RESTful endpoints with automatic schema validation a
 | `POST` | `/api/advisory/get` | Returns monthly agronomic advisories | JSON (`district`, `month`, `crop`) |
 | `GET` | `/api/schemes/all` | Lists central & Tamil Nadu farmer welfare schemes | None |
 | `GET` | `/api/stats/overview` | Aggregates metrics for the analytics dashboard | None |
+| `GET` | `/api/stats/district/{district_name}` | Fetches agro-climatic metrics for a specific TN district | Path (`district_name`) |
+| `GET` | `/api/stats/all-districts` | Lists all 38 districts with soil, zone, and crop profiles | None |
 
 ---
 
