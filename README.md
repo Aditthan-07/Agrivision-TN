@@ -201,6 +201,16 @@ AgriVision TN provides localized models and datasets covering all **38 administr
 
 ---
 
+## Verification
+
+Run the automated backend API test suite cleanly from the repository root:
+
+```bash
+python -m pytest tests -v
+```
+
+---
+
 ## License
 
 Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
