@@ -24,3 +24,4 @@ Thumbs.db
 
 # Training images
 datasets/disease_images/
+.pytest_cache/

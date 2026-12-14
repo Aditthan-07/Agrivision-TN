@@ -133,6 +133,20 @@ class TestAgriVisionAPI(unittest.TestCase):
         dist_missing = self.client.get("/api/stats/district/Unknown")
         self.assertEqual(dist_missing.status_code, 404)
 
+        dist_ci = self.client.get("/api/stats/district/coimbatore")
+        self.assertEqual(dist_ci.status_code, 200)
+        self.assertEqual(dist_ci.json()["district"], "Coimbatore")
+
+        all_dists = self.client.get("/api/stats/all-districts")
+        self.assertEqual(all_dists.status_code, 200)
+        self.assertEqual(len(all_dists.json()["districts"]), 38)
+
+        neg_rain = self.client.post(
+            "/api/yield/predict",
+            json={"district": "Thanjavur", "crop": "Paddy", "area_hectares": 1.0, "rainfall_mm": -5.0},
+        )
+        self.assertEqual(neg_rain.status_code, 422)
+
         schemes = self.client.get("/api/schemes/all")
         self.assertEqual(schemes.status_code, 200)
         self.assertGreater(schemes.json()["total"], 0)
