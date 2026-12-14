@@ -182,6 +182,8 @@ The FastAPI backend exposes RESTful endpoints with automatic schema validation a
 | `POST` | `/api/advisory/get` | Returns monthly agronomic advisories | JSON (`district`, `month`, `crop`) |
 | `GET` | `/api/schemes/all` | Lists central & Tamil Nadu farmer welfare schemes | None |
 | `GET` | `/api/stats/overview` | Aggregates metrics for the analytics dashboard | None |
+| `GET` | `/api/stats/district/{district_name}` | Fetches agro-climatic metrics for a specific TN district | Path (`district_name`) |
+| `GET` | `/api/stats/all-districts` | Lists all 38 districts with soil, zone, and crop profiles | None |
 
 ---
 
@@ -196,6 +198,16 @@ AgriVision TN provides localized models and datasets covering all **38 administr
 | **Central Zone** | 7 | Salem, Namakkal, Karur, Tiruchirappalli, Perambalur, Ariyalur, Pudukkottai |
 | **Southern Zone** | 10 | Madurai, Dindigul, Theni, Tirunelveli, Thoothukudi, Kanyakumari, Sivaganga, Ramanathapuram, Virudhunagar, Tenkasi |
 | **North Eastern Zone** | 13 | Vellore, Tiruvannamalai, Villupuram, Cuddalore, Dharmapuri, Krishnagiri, Kancheepuram, Chengalpattu, Tiruvallur, Chennai, Ranipet, Tirupathur, Kallakurichi |
+
+---
+
+## Verification
+
+Run the automated backend API test suite cleanly from the repository root:
+
+```bash
+python -m pytest tests -v
+```
 
 ---
 
