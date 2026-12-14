@@ -37,11 +37,19 @@ def get_overview():
 
 @router.get("/district/{district_name}")
 def get_district_stats(district_name: str):
+    canonical_name = district_name
     profile = DISTRICT_PROFILES.get(district_name)
+    if not profile:
+        target = district_name.strip().lower()
+        for name, candidate in DISTRICT_PROFILES.items():
+            if name.lower() == target:
+                canonical_name = name
+                profile = candidate
+                break
     if not profile:
         raise HTTPException(status_code=404, detail="District not found")
     return {
-        "district": district_name,
+        "district": canonical_name,
         **profile,
         "crop_count": len(profile["primary_crops"]),
     }
