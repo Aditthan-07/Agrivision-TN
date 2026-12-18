@@ -151,6 +151,16 @@ class TestAgriVisionAPI(unittest.TestCase):
         self.assertEqual(schemes.status_code, 200)
         self.assertGreater(schemes.json()["total"], 0)
 
+    def test_empty_disease_filename_and_schemes_fields(self):
+        empty_file = self.client.post(
+            "/api/disease/detect",
+            files={"file": ("", b"not-an-image", "image/png")},
+        )
+        self.assertIn(empty_file.status_code, (400, 422))
+
+        schemes = self.client.get("/api/schemes/all").json()["schemes"]
+        self.assertTrue(all("name" in s for s in schemes))
+
 
 if __name__ == "__main__":
     unittest.main()
